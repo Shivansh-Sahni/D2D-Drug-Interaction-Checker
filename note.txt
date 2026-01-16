@@ -1,0 +1,35 @@
+HISTORY OF PRESENT ILLNESS:
+72 y/o male with history of atrial fibrillation, hypertension, and CAD presents with palpitations
+and lightheadedness. Patient reports intermittent dizziness since starting new medications.
+
+CURRENT MEDICATIONS:
+- Amiodarone 200 mg daily
+- Metoprolol succinate 50 mg daily
+- Lisinopril 10 mg daily
+- Apixaban (Eliquis) 5 mg BID
+- Diltiazem ER 120 mg daily
+- Heparrin drip was briefly initiated in ED, now discontinued
+
+HOME MEDS:
+Patient reports taking Advil PRN for headaches.
+Occasionally takes Tylenol for fever.
+States he once took ibuprophen instead when Advil ran out.
+
+PAST MEDICAL HISTORY:
+Previously treated for Wilson disease with trientine.
+Remote history of chemotherapy with thioguanine.
+
+ASSESSMENT:
+AFib with RVR, likely medication related.
+Concern for interaction between amiodarone and apixaban.
+Also note potential additive bradycardia from metoprolol + diltiazem.
+
+PLAN:
+- Continue apixaban for anticoagulation
+- Monitor closely while on amiodarone
+- Hold diltiazem if HR < 60
+- Avoid NSAIDs such as Advil / ibuprophen while anticoagulated
+- Continue lisinopril
+
+CHECKING:
+Patient takes Orencia and Oreciia.

@@ -1,0 +1,36 @@
+# Envs / secrets
+.env
+.env.*
+*.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+env/
+
+# Data / large files
+*.xml
+*.csv
+*.tsv
+*.parquet
+*.sqlite
+*.db
+*.pkl
+*.pt
+*.bin
+data/
+datasets/
+exports/
+artifacts/
+models/
+
+# Node / build
+node_modules/
+dist/
+build/
+.next/
+
+# OS
+.DS_Store
