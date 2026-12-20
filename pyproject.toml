@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "d2d-interaction-checker"
+version = "0.2.0"
+description = "Trace medication mentions from synthetic text to local pair records"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["rapidfuzz>=3.6,<5"]
+
+[project.optional-dependencies]
+web = ["fastapi>=0.115,<1", "uvicorn>=0.30,<1"]
+test = ["httpx>=0.27,<1", "ruff>=0.9,<1"]
+
+[project.scripts]
+d2d = "d2d.cli:main"
+
+[tool.setuptools]
+packages = ["d2d"]
+
+[tool.setuptools.package-data]
+d2d = ["words.txt", "demo/*.txt", "demo/*.csv", "web/*.html", "web/*.css", "web/*.js"]
+
+[tool.ruff]
+line-length = 100

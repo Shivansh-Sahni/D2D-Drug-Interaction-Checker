@@ -1,0 +1,68 @@
+{
+  "notice": "Research only. Missing records do not establish safety. Do not use for care decisions.",
+  "settings": {
+    "min_length": 5,
+    "max_edits": 3
+  },
+  "mentions": [
+    {
+      "mention": "Coumadn",
+      "start": 11,
+      "end": 18,
+      "edits": 1,
+      "variant": "Coumadin",
+      "source": "alias",
+      "canonical": "Warfarin"
+    },
+    {
+      "mention": "aspirin",
+      "start": 20,
+      "end": 27,
+      "edits": 0,
+      "variant": "aspirin",
+      "source": "unique",
+      "canonical": "Aspirin"
+    },
+    {
+      "mention": "Glucophage",
+      "start": 29,
+      "end": 39,
+      "edits": 0,
+      "variant": "Glucophage",
+      "source": "alias",
+      "canonical": "Metformin"
+    },
+    {
+      "mention": "lisinpril",
+      "start": 41,
+      "end": 50,
+      "edits": 1,
+      "variant": "lisinopril",
+      "source": "unique",
+      "canonical": "Lisinopril"
+    }
+  ],
+  "ambiguous": [],
+  "drugs": [
+    "Aspirin",
+    "Lisinopril",
+    "Metformin",
+    "Warfarin"
+  ],
+  "pairs_checked": 6,
+  "interactions": [
+    {
+      "drugs": [
+        "Aspirin",
+        "Warfarin"
+      ],
+      "records": [
+        {
+          "description": "The warfarin label lists aspirin among drugs that increase bleeding risk.",
+          "severity": ""
+        }
+      ]
+    }
+  ],
+  "dataset": "bundled synthetic demo"
+}

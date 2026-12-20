@@ -1,0 +1,28 @@
+name: Tests
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.10", "3.12", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ".[web,test]"
+      - run: ruff check d2d tests
+      - run: ruff format --check d2d tests
+      - run: python -m unittest discover -s tests -v
+      - name: Run the installed package outside the checkout
+        run: |
+          cd "$RUNNER_TEMP"
+          d2d demo --json

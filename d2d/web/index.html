@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>D2D · Interaction explorer</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header><div class="wrap bar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true">
+        <rect width="36" height="36" rx="10" fill="#006c62"/>
+        <path d="M9 23L23 9M13 27L27 13" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="10" cy="10" r="3" fill="#a6f0cf"/><circle cx="26" cy="26" r="3" fill="#a6f0cf"/>
+      </svg>
+      D2D <span>Drug interaction checker</span>
+    </div>
+    <button id="help">How it works <span aria-hidden="true">↗</span></button>
+  </div></header>
+  <main class="wrap">
+    <div class="intro">
+      <h1>Interaction explorer</h1>
+      <p>Trace medication names from a sample note to a local interaction table.</p>
+    </div>
+    <div class="columns">
+      <section class="panel">
+        <form id="form">
+          <div class="line"><h2><label for="note">Synthetic note</label></h2>
+            <button type="button" id="reset">Reset example</button>
+          </div>
+          <textarea spellcheck="false" id="note" maxlength="5000" placeholder="Try aspirin and Coumadin" aria-describedby="privacy"></textarea>
+          <p id="privacy">Use invented examples only. Never enter patient data.</p>
+          <fieldset>
+            <legend>Maximum spelling edits</legend>
+            <div class="choices">
+              <label><input type="radio" name="edits" value="0"><span>Exact only</span></label>
+              <label><input type="radio" name="edits" value="1"><span>1</span></label>
+              <label><input type="radio" name="edits" value="2"><span>2</span></label>
+              <label><input type="radio" name="edits" value="3" checked><span>3</span></label>
+            </div>
+          </fieldset>
+          <button id="run">Check note <span aria-hidden="true">→</span></button>
+        </form>
+        <aside>
+          <h3>Demo vocabulary</h3>
+          <p>Aspirin (ASA), lisinopril, metformin (Glucophage) and warfarin (Coumadin). The table contains one pair.</p>
+        </aside>
+      </section>
+      <section class="panel results" aria-label="Results">
+        <div class="line"><h2>Screening results</h2><button id="download" disabled>Export JSON ↓</button></div>
+        <p id="status" role="status">Loading example…</p>
+        <div id="report" hidden>
+          <div class="numbers">
+            <div><strong id="drugs"></strong>Distinct drugs</div>
+            <div><strong id="pairs"></strong>Pairs checked</div>
+            <div><strong id="matches"></strong>Matched pairs</div>
+          </div>
+          <div id="evidence"></div>
+          <h3>Match details</h3>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Note</th><th>Vocabulary</th><th>Canonical drug</th><th>Edits</th></tr></thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div id="unresolved"></div>
+        </div>
+      </section>
+    </div>
+    <footer><b>Research demo only.</b> A missing record does not establish safety. Do not use for care decisions.</footer>
+  </main>
+  <dialog aria-labelledby="guide">
+    <form method="dialog"><button aria-label="Close">Close ×</button></form>
+    <h2 id="guide">How it works</h2>
+    <p>D2D recognizes ASA exactly as written and looks for words of five or more letters. Exact names and aliases take priority. For remaining words outside the dictionary, it checks the first letter, length and spelling distance.</p>
+    <p>Each insertion, deletion or substitution costs one edit. Choose “Exact only” and check the example again to see which spellings drop out.</p>
+    <p>Distinct names form unordered pairs. Only records in the one-pair demo table can appear. The checker cannot tell whether a drug is current, discontinued or negated.</p>
+    <p>The example is based on <a href="https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=545ec40d-2db1-4581-b3ec-ce195e5f5400" target="_blank" rel="noreferrer">warfarin labeling on DailyMed ↗</a>.</p>
+  </dialog>
+</body>
+</html>

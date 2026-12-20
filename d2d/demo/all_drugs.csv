@@ -1,0 +1,8 @@
+checked_name,source_type,final_name
+ASA,abbreviation,Aspirin
+aspirin,unique,Aspirin
+Coumadin,alias,Warfarin
+Glucophage,alias,Metformin
+lisinopril,unique,Lisinopril
+metformin,unique,Metformin
+warfarin,unique,Warfarin

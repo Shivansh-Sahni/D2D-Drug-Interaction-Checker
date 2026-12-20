@@ -34,3 +34,14 @@ build/
 
 # OS
 .DS_Store
+
+# Keep local runs, notes, and private handoff material out of Git
+/handoff/
+/local/
+/note*.txt
+/*.json
+*.egg-info/
+.ruff_cache/
+.pytest_cache/
+.coverage
+!d2d/demo/*.csv
